@@ -8,7 +8,7 @@
 const int BOARD_WIDTH = 12;  // 보드 가로 크기 (테두리 포함)
 const int BOARD_HEIGHT = 22; // 보드 세로 크기 (테두리 포함)
 
-const int NEXT_PIECE_BOX_SIZE = 6; // 다음 블록 표시 영역 크기 
+const int NEXT_PIECE_BOX_SIZE = 4; // 다음 블록 표시 영역 크기 
 
 // --- 블록의 현재 위치 좌표 ---
 // 왼쪽 위 꼭짓점을 기준으로 함
@@ -47,9 +47,9 @@ void draw()
 
 	// 다음 블록 표시 영역 그리기
 	board[0].replace(BOARD_WIDTH + 2, NEXT_PIECE_BOX_SIZE, "-Next-");
-    for (int y = 1; y < NEXT_PIECE_BOX_SIZE; ++y) {
+    for (int y = 1; y < NEXT_PIECE_BOX_SIZE + 3; ++y) {
         for (int x = BOARD_WIDTH + 1; x < BOARD_WIDTH + NEXT_PIECE_BOX_SIZE + 3; ++x) {
-            if (y == 1 || y == NEXT_PIECE_BOX_SIZE - 1) {
+            if (y == 1 || y == NEXT_PIECE_BOX_SIZE + 2) {
                 board[y][x] = '-';
             }
             if (x == BOARD_WIDTH + 1 || x == BOARD_WIDTH + NEXT_PIECE_BOX_SIZE + 2) {
